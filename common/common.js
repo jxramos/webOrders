@@ -144,58 +144,58 @@ function pruneEmptyElements(root) {
 /**
  * Collapses redundant single-child element wrappers while keeping the
  * innermost element tag around text nodes to preserve sibling boundaries.
- * 
+ *
  * @param {HTMLElement} root - The root element to prune.
  * @param {Object} [options]
  * @param {boolean} [options.preserveAttributes=false] - Keep wrappers that have attributes.
  * @param {Set<string>} [options.protectedTags] - Tag names that should never be unwrapped.
  */
 function pruneWrapperPaths(root, options = {}) {
-  const {
-    preserveAttributes = false,
-    protectedTags = new Set(['HTML', 'BODY', 'TABLE', 'TR', 'TD', 'TH', 'UL', 'OL', 'LI', 'A', 'BUTTON', 'INPUT', 'SELECT', 'TEXTAREA'])
-  } = options;
+    const {
+        preserveAttributes = false,
+        protectedTags = new Set(['HTML', 'BODY', 'TABLE', 'TR', 'TD', 'TH', 'UL', 'OL', 'LI', 'A', 'BUTTON', 'INPUT', 'SELECT', 'TEXTAREA'])
+    } = options;
 
-  function traverse(node) {
-    // 1. Process children bottom-up first
-    const children = Array.from(node.childNodes);
-    for (const child of children) {
-      if (child.nodeType === Node.ELEMENT_NODE) {
-        traverse(child);
-      }
+    function traverse(node) {
+        // 1. Process children bottom-up first
+        const children = Array.from(node.childNodes);
+        for (const child of children) {
+            if (child.nodeType === Node.ELEMENT_NODE) {
+                traverse(child);
+            }
+        }
+
+        // Never unwrap the root container itself or protected semantic tags
+        if (node === root || protectedTags.has(node.tagName)) {
+            return;
+        }
+
+        // Optionally keep wrappers that carry attributes (useful for links, inputs, or semantic hooks)
+        if (preserveAttributes && node.attributes.length > 0) {
+            return;
+        }
+
+        // 2. Filter out whitespace-only text nodes and comments
+        const meaningfulChildren = Array.from(node.childNodes).filter(child => {
+            if (child.nodeType === Node.ELEMENT_NODE) return true;
+            if (child.nodeType === Node.TEXT_NODE) return child.textContent.trim().length > 0;
+            return false;
+        });
+
+        // 3. Remove completely empty elements
+        if (meaningfulChildren.length === 0) {
+            node.remove();
+            return;
+        }
+
+        // 4. Only bubble up if the single child is an ELEMENT_NODE (do not unwrap text nodes)
+        if (meaningfulChildren.length === 1 && meaningfulChildren[0].nodeType === Node.ELEMENT_NODE) {
+            node.replaceWith(meaningfulChildren[0]);
+        }
     }
 
-    // Never unwrap the root container itself or protected semantic tags
-    if (node === root || protectedTags.has(node.tagName)) {
-      return;
-    }
-
-    // Optionally keep wrappers that carry attributes (useful for links, inputs, or semantic hooks)
-    if (preserveAttributes && node.attributes.length > 0) {
-      return;
-    }
-
-    // 2. Filter out whitespace-only text nodes and comments
-    const meaningfulChildren = Array.from(node.childNodes).filter(child => {
-      if (child.nodeType === Node.ELEMENT_NODE) return true;
-      if (child.nodeType === Node.TEXT_NODE) return child.textContent.trim().length > 0;
-      return false;
-    });
-
-    // 3. Remove completely empty elements
-    if (meaningfulChildren.length === 0) {
-      node.remove();
-      return;
-    }
-
-    // 4. Only bubble up if the single child is an ELEMENT_NODE (do not unwrap text nodes)
-    if (meaningfulChildren.length === 1 && meaningfulChildren[0].nodeType === Node.ELEMENT_NODE) {
-      node.replaceWith(meaningfulChildren[0]);
-    }
-  }
-
-  traverse(root);
-  return root;
+    traverse(root);
+    return root;
 }
 
 function truncatePage() {
