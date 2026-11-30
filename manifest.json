@@ -364,6 +364,15 @@
     },
     {
       "matches": [
+        "https://www.searspartsdirect.com/order/*"
+      ],
+      "js": [
+        "common/common.js",
+        "invoice_scripts/sears_parts_direct_invoice.js"
+      ]
+    },
+    {
+      "matches": [
         "https://trapsdirect.com/checkout/order-received/*"
       ],
       "js": [

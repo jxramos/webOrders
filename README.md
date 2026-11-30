@@ -103,6 +103,7 @@ The current list of vendors supported.
 * questdiagnostics.com
 * questhealth.com
 * rocketmortgage.com
+* searspartsdirect.com
 * supplyhouse.com
 * sutterhealth.org
 * trapsdirect.com
