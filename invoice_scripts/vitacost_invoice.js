@@ -15,7 +15,6 @@ function scrapeOrderData(transaction) {
     console.log("scrapeOrderData")
 
     getOrderMetaData(transaction);
-    getPaymentMetaData(transaction);
     getOrderItemization(transaction);
 }
 
@@ -38,16 +37,6 @@ function getOrderMetaData(transaction) {
 
     // Get Order Total
     transaction["Total"] = parsePrice(document.getElementsByClassName("total")[1]);
-}
-
-/*==========================================================================================
-PAYMENT METADATA
-==========================================================================================*/
-
-function getPaymentMetaData(transaction) {
-    console.log("getPaymentMetaData")
-
-    var payment_metadata = [];
 
     // Get Payment Method
     var xpathPaymentItemRows = "//*[@id='IamMasterFrameYesIam_ctl02_pmtList']/dl/dd[position() < last()]";

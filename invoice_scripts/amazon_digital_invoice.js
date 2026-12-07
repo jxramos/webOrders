@@ -14,7 +14,6 @@ function scrapeOrderData(transaction) {
     console.log("scrapeOrderData")
 
     getOrderMetaData(transaction);
-    getPaymentMetaData(transaction);
     getOrderItemization(transaction);
 }
 
@@ -51,31 +50,24 @@ function getOrderMetaData(transaction) {
     // Get Order Total
     order_total = document.querySelector("#a-page > table > tbody > tr:nth-child(2) > td > table > tbody > tr > td > div > div.a-column.a-span5.pmts-amount-breakdown.a-span-last > ul:nth-child(3) > li > span > div > div.a-column.a-span4.a-text-right.a-span-last > span")
     transaction["Total"] = parsePrice(order_total);
-}
 
-/*==========================================================================================
-PAYMENT METADATA
-==========================================================================================*/
-
-function getPaymentMetaData(transaction) {
-    console.log("getPaymentMetaData")
-
+    // Get Payment Method
     payment_metadata = [];
 
-    // Get Payment Information element
+    // get payment information element
     var xpathPaymentInfo = "/html/body/div[1]/table/tbody/tr[2]/td/table/tbody/tr/td/div/div[1]/div[1]/div[2]/ul/li";
     var paymentInfoXPR = document.evaluate(xpathPaymentInfo, document, null, XPathResult.ORDERED_NODE_ITERATOR_TYPE, null );
 
-    // Parse payment methods
+    // parse payment methods
     while ((nodePaymentInfo = paymentInfoXPR.iterateNext()) != null) {
 
         var paymentInfo = nodePaymentInfo.children;
 
-        // Parse Payment Information
+        // parse payment information
         for(var i = 0; i < paymentInfo.length; i++){
             var payment_text = [];
 
-            // Retrieve the line item payment detail
+            // retrieve the line item payment detail
             var paymentElement = paymentInfo[i];
 
             if ( paymentElement.childElementCount == 0 ) {

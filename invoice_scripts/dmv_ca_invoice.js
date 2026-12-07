@@ -15,7 +15,6 @@ function scrapeOrderData(transaction) {
     console.log("scrapeOrderData")
 
     getOrderMetaData(transaction);
-    getPaymentMetaData(transaction);
     getOrderItemization(transaction);
 }
 
@@ -52,21 +51,10 @@ function getOrderMetaData(transaction) {
 
     // Get Order Total
     transaction["Total"] = parsePrice(receipt_div.children[5].children[1].innerText);
-}
 
-
-/*==========================================================================================
-PAYMENT METADATA
-==========================================================================================*/
-
-function getPaymentMetaData(transaction) {
-    console.log("getPaymentMetaData")
-
-    var payment_metadata = [];
-
-    // Get Payment Methods(s) element
+    // Get Payment Method
     // TODO absent
-
+    var payment_metadata = [];
     transaction["PaymentMethod"] = payment_metadata;
 }
 
