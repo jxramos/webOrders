@@ -122,20 +122,20 @@ function getGasOrderMetaData(transaction) {
 function getOrderMetaData(idx_meta, table_rows, transaction) {
     console.log("getOrderMetaData")
 
-    // Get Order Total
-    transaction["Total"] = parsePrice(table_rows[idx_meta].children[3].innerText)
+    // Get Order Number
+    transaction["Order#"] = document.querySelector(".barcode").innerText
 
     // Get Order Date
     date_str = table_rows[idx_meta + 5].children[0].innerText.substr(0,10)
     processOrderDate(date_str, transaction)
 
+    // Get Order Total
+    transaction["Total"] = parsePrice(table_rows[idx_meta].children[3].innerText)
+
     // Get Payment Method
     account_name = table_rows[idx_meta + 6].children[0].innerText
     account_num  = table_rows[idx_meta + 2].children[0].innerText.substr(11)
     transaction["PaymentMethod"] = account_name + " " + account_num
-
-    // Get Order Number
-    transaction["Order#"] = document.querySelector(".barcode").innerText
 
     // close the order
     document.querySelector('[automation-id="closePopup"]').click()

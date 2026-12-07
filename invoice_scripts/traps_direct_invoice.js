@@ -34,11 +34,11 @@ function getOrderMetaData(transaction) {
     date_str = order_details[1].getElementsByTagName("strong")[0].innerText
     processOrderDate(date_str, transaction)
 
-    // Get payment method
-    transaction["PaymentMethod"] = order_details[3].getElementsByTagName("strong")[0].innerText
-
     // Get Order Total
     transaction["Total"] = parsePrice( order_details[2].getElementsByTagName("strong")[0].innerText);
+
+    // Get Payment Method
+    transaction["PaymentMethod"] = order_details[3].getElementsByTagName("strong")[0].innerText
 }
 
 /*==========================================================================================

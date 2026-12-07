@@ -51,7 +51,7 @@ function getOrderMetaData(transactions) {
     div_inbox_body = document.querySelector(".inbox-body-content").children
     alert_header = div_details_row[2].innerText.toLowerCase()
 
-    // Get Order Date
+    // Get order date string
     date_str = div_details_row[0].innerText.replace(" ET", "")
 
     // Process Dividend Alert
@@ -67,10 +67,12 @@ function getOrderMetaData(transactions) {
             }
 
             var transaction = createTransaction()
-            processOrderDate(date_str, transaction)
 
             // Get Order Number
             transaction["Order#"] = "dividend_payment_"
+
+            // Get Order Date
+            processOrderDate(date_str, transaction)
 
             // Get Order Total
             transaction["Total"] = parsePrice(div_inbox_body[i].childNodes[6].textContent.trimLeft());

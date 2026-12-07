@@ -33,11 +33,11 @@ function getOrderMetaData(transaction) {
     date_str = document.querySelector("[for=DateSubmitted]").parentElement.children[1].innerText
     processOrderDate(date_str, transaction)
 
-    // Payment Method
-    transaction["PaymentMethod"] = document.querySelector("[for=PaymentType]").parentElement.children[1].innerText
-
     // Get Order Total
     transaction["Total"] = parsePrice(document.getElementById("SummaryBoxTotalSpan").innerText);
+
+    // Payment Method
+    transaction["PaymentMethod"] = document.querySelector("[for=PaymentType]").parentElement.children[1].innerText
 }
 
 
