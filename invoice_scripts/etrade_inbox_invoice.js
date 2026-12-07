@@ -75,7 +75,7 @@ function getOrderMetaData(transactions) {
             // Get Order Total
             transaction["Total"] = parsePrice(div_inbox_body[i].childNodes[6].textContent.trimLeft());
 
-            // Get Payment Methods(s) element
+            // Get Payment Method
             transaction["PaymentMethod"] = account
 
             // Description

@@ -49,7 +49,7 @@ function getPaymentMetaData(transaction) {
 
     var payment_metadata = [];
 
-    // Get Payment Methods(s) element
+    // Get Payment Method
     var xpathPaymentItemRows = "//*[@id='IamMasterFrameYesIam_ctl02_pmtList']/dl/dd[position() < last()]";
     var paymentInfoTableRowsXPR = document.evaluate(xpathPaymentItemRows, document, null, XPathResult.ORDERED_NODE_ITERATOR_TYPE, null);
     var payment_str = ""

@@ -38,7 +38,7 @@ function getOrderMetaData(transaction) {
     payment_amount = document.getElementsByClassName("verifyConfirmAmount-fastPay row")[0].children[1].children[0]
     transaction["Total"] = parsePrice(payment_amount);
 
-    // Get Payment Methods(s) element
+    // Get Payment Method
     payment_method = payment_detail_divs[3].children[1].innerText // aka Pay from
     transaction["PaymentMethod"] = payment_method;
 

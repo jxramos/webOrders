@@ -43,7 +43,7 @@ function getOrderMetaData(transaction) {
     meta_group2 = document.querySelector("#wrapper > ng-component > section > div.asd-print-hide > div.confirmation-header-container > div > edg-txn-summary > edg-txn-summary-section > edg-txn-summary-billing-payments > div > div > ul").children
     transaction["Total"] = parsePrice(meta_group2[0].children[1]);
 
-    // Get Payment Methods(s) element
+    // Get Payment Method
     transaction["PaymentMethod"] = meta_group2[2].children[1].innerText.replace("ending in ", "")
 }
 

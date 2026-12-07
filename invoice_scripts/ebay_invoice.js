@@ -39,7 +39,7 @@ function getOrderMetaData(transaction) {
     payment_info_div = document.getElementById("payment-info")
     transaction["Total"] = parsePrice(payment_info_div.getElementsByClassName("order-summary-total")[0].getElementsByTagName("dd")[0]);
 
-    // Get Payment Methods(s) element
+    // Get Payment Method
     payment_method = payment_info_div.getElementsByClassName("payment-instrument-description")[0].innerText.split("\n")[1].replace("credit card ending in ","*")
     transaction["PaymentMethod"] = payment_method;
 

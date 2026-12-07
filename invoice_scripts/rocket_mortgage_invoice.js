@@ -52,7 +52,7 @@ function getOrderMetaData(transaction) {
     // Get Order Total
     transaction["Total"] = parsePrice(div_metadata_elements[0].lastChild.textContent);
 
-    // Get Payment Methods(s) element
+    // Get Payment Method
     transaction["PaymentMethod"] = div_metadata_elements[div_count-3].lastChild.textContent
 
     return Array.from(div_metadata.querySelectorAll('.text-\\(--nova-text-subtle\\)')).map((el) => el.parentElement)

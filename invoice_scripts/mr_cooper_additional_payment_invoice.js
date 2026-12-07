@@ -51,7 +51,7 @@ function getOrderMetaData(transaction) {
     // Get Order Total
     transaction["Total"] = parsePrice(div_payment_details[1].children[1]);
 
-    // Get Payment Methods(s) element
+    // Get Payment Method
     transaction["PaymentMethod"] = div_payment_details[3].children[1].children[0].innerText
 }
 

@@ -49,7 +49,7 @@ function getOrderMetaData(transaction) {
     // Get Order Total
     transaction["Total"] = parsePrice(document.querySelector("[data-testid=order-price-text]").innerText);
 
-    // Get Payment Methods(s) element
+    // Get Payment Method
     transaction["PaymentMethod"] = document.querySelector("[data-testid=payment-method-credit-card]").children[1].innerText
 }
 

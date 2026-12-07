@@ -50,7 +50,7 @@ function getOrderMetaData(transaction) {
     payment_amount = document.querySelector("[class^=cds-payment-suc-amount]").innerText
     transaction["Total"] = parsePrice(payment_amount);
 
-    // Get Payment Methods(s) element
+    // Get Payment Method
     payment_method = payment_success_details[0].innerText // aka Payment Account
     transaction["PaymentMethod"] = payment_method;
 
