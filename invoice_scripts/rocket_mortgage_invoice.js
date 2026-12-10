@@ -50,12 +50,21 @@ function getOrderMetaData(transaction) {
     processOrderDate(date_str, transaction)
 
     // Get Order Total
-    transaction["Total"] = parsePrice(div_metadata_elements[0].lastChild.textContent);
+    div_order_total = div_metadata_elements[0]
+    transaction["Total"] = parsePrice(div_order_total.lastChild.textContent);
 
     // Get Payment Method
     transaction["PaymentMethod"] = div_metadata_elements[div_count-3].lastChild.textContent
 
-    return Array.from(div_metadata.querySelectorAll('.text-\\(--nova-text-subtle\\)')).map((el) => el.parentElement)
+
+    // capture the line items for itemization
+    line_items = Array.from(div_metadata.querySelectorAll('.text-\\(--nova-text-subtle\\)')).map((el) => el.parentElement)
+
+    // handle principal only payments
+    if (line_items.length === 0 ){
+        line_items.push(div_order_total)
+    }
+    return line_items
 }
 
 /*==========================================================================================
